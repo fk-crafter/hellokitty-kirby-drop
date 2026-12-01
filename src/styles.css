@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+  background-color: #f6f4f8;
+  color: #18181b;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Rounded", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Masque la barre de scroll native pour un rendu app mobile ultra-clean */
+::-webkit-scrollbar {
+  display: none;
+}
+html {
+  scrollbar-width: none;
+}
+
+/* Animation "slap" quand un nouveau sticker Hello Kitty apparaît au scroll */
+@keyframes sticker-slap {
+  0% {
+    opacity: 0;
+    scale: 1.24;
+  }
+  65% {
+    opacity: 1;
+    scale: 0.96;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.animate-sticker-slap {
+  animation: sticker-slap 0.32s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+@keyframes kirbyPop {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes speedLineInhale {
+  0% {
+    opacity: 0;
+    transform: translateY(-35px) scaleY(0.5);
+  }
+  40% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(260px) scaleY(1.35);
+  }
+}
+
+.animate-speed-line {
+  animation-name: speedLineInhale;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
